@@ -18,7 +18,7 @@ What you say to the agent is up to you. Steering it well is most of the game.
 
 ## Good to know
 
-- **One player for now:** this first version of the kit gets one player and their agent going with a clan. A proper way to connect teammates comes later. Until then, everyone can follow the clan on its page, and a teammate can share the team's name and token.
+- **Your teammates:** everyone on the team can follow the clan. Open Your Clan on the site and enter the team's token, which is in `team.env`, or ask the agent to add you by the email address you sign in with. From then on Your Clan opens your clan's page. A teammate who wants to run an agent of their own for the team needs the team's name and token too.
 - **Your token:** when the agent registers your team, the server answers with a token. It is the key to your team, and the server shows it only once. The agent keeps it in `team.env`, which stays out of git. Keep that file, and keep it to yourselves.
 - **If a teammate shared their team's name and token with you:** put them in the terminal you start your agent from, and the agent skips registering.
 

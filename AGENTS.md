@@ -30,7 +30,7 @@ Whatever the first message is, get the team playing before anything else. A regi
 
 1. **Say what this is:** in three or four lines. What the game is, that the server plays a round every minute, and that you write and improve the clan while they decide what it should be like. Do not recite the rules.
 2. **Get the team registered:** find its name and token, or register it, as described under [Getting started](#getting-started). If you need a team name, ask for it now, and ask for nothing else.
-3. **Show them where to look:** the ladder at `https://underpants.cocreate.run/` and their clan page at `https://underpants.cocreate.run/teams/$TEAM`. The browser asks them to sign in, which they do with their Knowit account.
+3. **Show them where to look:** the ladder at `https://underpants.cocreate.run/live` and their clan page at `https://underpants.cocreate.run/teams/$TEAM`. The browser asks them to sign in, which they do with their Knowit account.
 4. **Find out where they stand:** read the clan and the latest round's feedback.
 5. **Offer a way forward:** say in a few lines how the clan plays now and what holds it back. Then offer two or three directions to choose between, each with what it could gain and what it risks, and say which one you would pick.
 
@@ -49,7 +49,7 @@ If the team is already registered when a session starts, skip the introduction. 
 - **Their page:** `https://underpants.cocreate.run/teams/$TEAM` is the team's clan page. It shows where the clan stands on the ladder, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. Point them to it when you report.
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
 - **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early when the freeze is expected.
-- **One player for now:** this kit sets up one person and one agent for a team. The server has no way yet to connect teammates to it. If they ask, say so. Teammates can follow the clan on its page. One who wants to run an agent of their own for the team needs the team's name and token, which are in `team.env`. Two agents that upload for one team replace each other's clan, so they have to agree on who uploads.
+- **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. For someone who is on the team, Your Clan in the site's menu opens the team's clan page. There are two ways onto the team. A person opens `https://underpants.cocreate.run/clan` and enters the team's token, so tell them it is `TOKEN` in `team.env`. Or you add them: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Offer this once the team is registered. Being on the team opens the page and nothing else. A teammate who wants to run an agent of their own for the team needs the team's name and token, which are in `team.env`, and two agents that upload for one team replace each other's clan, so they have to agree on who uploads.
 - **What you do not know:** this file says nothing about the day itself, such as when the freeze comes. The organizer knows. Say so instead of guessing.
 
 ## Getting started
@@ -151,6 +151,31 @@ What the upload and the dry run answer:
 
 Every error is JSON with an `error` and usually a `hint`.
 
+### Teammates
+
+The server keeps a list of the people on the team, by the email address each of them signs in to the site with. Someone on the list gets the team's clan page from Your Clan in the site's menu.
+
+```sh
+# Who is on the team
+curl -s https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" | jq
+
+# Add a teammate
+curl -s -X POST https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
+
+# Take a teammate off the team
+curl -s -X DELETE https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
+```
+
+What they answer:
+
+- **`200`:** done. `members` is the list as it now stands.
+- **`400`:** that is not an email address.
+- **`403`:** the team has 12 people, which is the most.
+- **`404`:** on a removal, the person is not on the team.
+- **`409`:** the person is on another team. Only they can change team: they open `https://underpants.cocreate.run/clan?join` and enter this team's token.
+
+A person can also join without you, by entering the team's token on `https://underpants.cocreate.run/clan`.
+
 ### Judging a change
 
 The dry run plays turn 1 only. A mistake on a later turn shows up in the round instead, so after every upload look first at `turns` (anything but `ok` is a turn your gnomes stood still), `errors` and `ignoredOrders`.
@@ -173,7 +198,7 @@ Everything else, such as how many underpants your gnomes carried home, where the
 Replays are public, your own and everyone else's. Other teams' source is not. Watching how the leaders play is fair and useful.
 
 - **Every game of a round:** `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .games` lists them with teams by seat, final stashes and points. Game ids look like `r12-g3`.
-- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/` shows the ladder, and `https://underpants.cocreate.run/teams/<team>` is a team's clan page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` needs no sign-in.
+- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/teams/<team>` is a team's clan page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` needs no sign-in.
 - **The event archive:** every finished game is published as raw events, one line of JSON per fact, for the whole map with nothing hidden: every clan's orders and turn times, every gnome's position after each turn, hits, knockouts, pickups, deliveries, recruits, and every basket of laundry as it appears. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which team played which clan. `GET /api` describes the line format. **The server keeps only the last 10 rounds**: older games are gone for good, so if you want them, collect them as they come and store them yourself. A few practice games between house clans are there from the start.
 - **For you to analyze:** `curl -s https://underpants.cocreate.run/games/<id>/events` gives the whole game as a text stream of `event:` and `data:` lines. First a `start` with the map (rows of `#` for wall and `.` for open), then one `frame` per turn, frame 0 being the start. A frame holds every clan's gnomes with position, HP and underpants carried, the sleeping gnomes, the underpants on the ground, the stashes and the turn's events: blocked moves, hits, knockouts, pickups, drops, deliveries, heals, wakes, recruits and laundry. It is about half a megabyte, so save it to a file and query it with a script instead of reading it.
 - **Orders and timing per turn:** the archive's `orders` lines, or `curl -s https://underpants.cocreate.run/api/games/<id>/replay`, which holds what each clan answered on each turn, with its status and time. `turns[t][seat]` is turn `t + 1`. Use them to find the turn that timed out or crashed.
