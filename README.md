@@ -6,9 +6,11 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
 
 ## Start here
 
-1. Clone this repo.
-2. Start your agent in this directory.
-3. Talk to it.
+```sh
+git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git your-team
+```
+
+Put your team's name in place of `your-team`. Then start your agent in that directory and talk to it.
 
 That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to register your team, upload a clan and read how it did. Most agents read that file on their own. If yours has not, ask it to.
 
