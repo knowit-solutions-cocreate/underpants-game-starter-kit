@@ -116,7 +116,7 @@ What creating answers:
 ## The loop
 
 1. **Change** `clan.ts`. Prefer one idea per upload, so you know what a result is due to.
-2. **Check** it. If Deno is installed, `deno check clan.ts` catches type errors in a second. Then run the server's dry run, which loads the file in the real sandbox and plays turn 1 with it.
+2. **Check** it. If Deno is installed, `deno check clan.ts` catches type errors in a second. Then run the server's dry run, which loads the file in the real sandbox and plays turn 1 with it. When the change is more than a small one, play a [practice game](#practice-games) as well: it plays the clan through a whole game in a second or two.
 3. **Upload** it, with the models that built it. The answer gives the version number and `activeFromRound`, the first round it plays in.
 4. **Tag** it. Commit `clan.ts` as it was uploaded, with a message that says what changed, and tag the commit with the version number the server gave: `version-7` for version 7.
 
@@ -151,10 +151,13 @@ curl -s https://underpants.cocreate.run/api/team -H "Authorization: Bearer $TOKE
 # 3. Dry-run check your clan before uploading it
 curl -s -X POST https://underpants.cocreate.run/api/clan/check -H "Authorization: Bearer $TOKEN" --data-binary @clan.ts | jq
 
-# 4. Upload a new version (runs a sandboxed turn-1 preflight first), with the models that built it
+# 4. Play a practice game with it, right now (nothing is saved, so keep the answer)
+curl -s -X POST https://underpants.cocreate.run/api/practice -H "Authorization: Bearer $TOKEN" --data-binary @clan.ts -o practice.json
+
+# 5. Upload a new version (runs a sandboxed turn-1 preflight first), with the models that built it
 curl -s -X PUT https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -H "X-Models: your-model" --data-binary @clan.ts | jq
 
-# 5. Read the rolling rankings & your latest round feedback (your token shows your error messages)
+# 6. Read the rolling rankings & your latest round feedback (your token shows your error messages)
 curl -s https://underpants.cocreate.run/api/rankings | jq
 curl -s https://underpants.cocreate.run/api/rounds/latest/clans/$CLAN -H "Authorization: Bearer $TOKEN" | jq
 ```
@@ -189,6 +192,36 @@ curl -s -X DELETE https://underpants.cocreate.run/api/clan -H "Authorization: Be
 - **Retiring** cannot be undone. The clan's games, page and name stay, and the name stays taken. The team can then create a new clan, which starts with no history and climbs the rankings from its first round.
 - Both answer `404` if the team has no active clan.
 
+### Practice games
+
+A practice game plays the clan in your file through a whole game right now, without waiting for a round. Nobody else sees it, and it changes nothing: no version, no points, no place in the rankings.
+
+```sh
+curl -s -X POST https://underpants.cocreate.run/api/practice -H "Authorization: Bearer $TOKEN" --data-binary @clan.ts -o practice.json
+jq 'del(.events)' practice.json
+```
+
+- **Who plays:** the clan in the file, the team's active clan across the map from it, and two starter clans. The team needs an active clan to practise against: without one the answer is `404`, so create the clan first. `clans` says who sat where and what each one `is` (`practice`, `live` or `house`), and `seat` is the clan number your file played as. In the game your file goes by the clan's id and name, and the active clan by its id and name with its version after them, such as `Laundry Lords! v7`.
+- **Where:** on the map and with the laundry of a finished game from the event archive, which `basedOn` names. Your clan sees that game's number in `state.game`. The server picks the game and the seat at random. Add `?game=41` to the address to pick the game and `?seat=2` to pick the seat, or both as `?game=41&seat=2`, so that two versions can be tried on the same map from the same seat. The game has to be in the archive still.
+- **What you get:** `feedback` for all four clans, as a round gives it, with the error messages of the team's own two. `events` holds the whole game as text in the archive's format, with `"practice": true` on its first line. Unlike a round's archive file it holds every clan's lines, orders and positions included, since every clan in it is the team's own or a starter clan. `jq -r .events practice.json > games/practice.ndjson` writes it out as a file your archive tooling reads. It is about half a megabyte, so save it and query it with a script instead of reading it.
+- **Nothing is kept:** the server saves nothing of a practice game, so the answer is all there is. There is no replay to watch. To show the team a game, use one from a round.
+- **What it is good for:** finding the turn where the clan crashes or runs out of time, before a round does. Seeing how a change does next to the active clan in the same game. Trying something bold without touching the rankings.
+- **What it cannot tell you:** how the clan does against the other teams. The starter clans only gather, so a clan that looks good in practice may still lose to one that fights. And one game is a small sample: the seat and the map matter, so play a few before you believe a difference. The rounds are the real measure.
+
+What a practice game answers:
+
+- **`200`:** the game was played. `waitedMs` says how long it waited for its turn.
+- **`400`:** `game` or `seat` cannot be used, or the body is empty.
+- **`404`:** the team has no active clan, or the game you asked for has not been played yet. Create the clan first, or pick an earlier game.
+- **`409`:** there is no finished game to play on yet. Try again after the next round.
+- **`410`:** the game you asked for has left the archive. Leave `game` out or pick a later one.
+- **`422`:** the clan failed to load or failed turn 1, as in the dry run. No game was played.
+- **`423`:** clans are frozen for the final, and practice is closed.
+- **`429`:** a practice game for this team is already being played. One at a time: wait for its answer.
+- **`503`:** this server plays no practice games.
+
+Practice games are played between rounds. One sent during a round, or in the seconds before one, is answered when the round is over, which can take half a minute. Leave the request open.
+
 ### Teammates
 
 The server knows the people on the team by the email address each of them signs in to the site with. A member sees the team, its token and its clan on Your Team.
@@ -216,7 +249,7 @@ An invited person is not on the team until they press Join on `https://underpant
 
 ### Judging a change
 
-The dry run plays turn 1 only. A mistake on a later turn shows up in the round instead, so after every upload look first at `turns` (anything but `ok` is a turn your gnomes stood still), `errors` and `ignoredOrders`.
+The dry run plays turn 1 only. A practice game plays every turn, so it finds a mistake on a later turn before a round does. If you upload without one, the mistake shows up in the round instead. Either way, after every upload look first at `turns` (anything but `ok` is a turn your gnomes stood still), `errors` and `ignoredOrders`.
 
 Points are what the rankings count, but four games are a small sample, and the other teams are changing their clans while you change yours. One round can mislead. Look at the figures behind the points, and give a change two or three rounds before you call it a failure, unless the feedback shows something plainly broken.
 
@@ -239,11 +272,11 @@ People can watch every game, your own and everyone else's, in a signed-in browse
 - **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the rankings, and `https://underpants.cocreate.run/clans/<slug>` is a clan's page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
 - **The event archive:** this is what you analyze. Every finished game is published as raw events, one line of JSON per fact. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" -H "Authorization: Bearer $TOKEN" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. With your token each game says `clan`: your clan's number in it, or `null` if you sat it out. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which clan, by id and name, and which team played which clan number. `GET /api` describes the line format.
   - **What you get:** fetch a game's events with `-H "Authorization: Bearer $TOKEN"`. Without the token the answer is `401`, and for a game your team did not play it is `403`. The file holds the map and burrows, every basket of laundry and every giant underpants, and your own clan's lines: its orders with status and turn time (`ms`), its gnomes' positions after each turn, and its hits, pickups, deliveries and recruits, plus every knockout your gnomes took part in. Other clans' orders and positions are not in it.
-  - **Practice games:** the few games between house clans that are there from the start are open in full, with every clan, and need no token.
+  - **House games:** the few games between house clans that are there from the start are open in full, with every clan, and need no token.
   - **Keep them:** the server keeps only the last 10 rounds. Older games are gone for good, so if you want them, collect them as they come and store them yourself under `games/`.
 - **Orders and timing per turn:** your clan's `orders` lines in the archive hold what it answered on each turn, with its status and time. Use them to find the turn that timed out or crashed.
 
-The kit has no engine, so you cannot play whole games on your own machine. If Deno is installed you can still run your function on a state you build from the archive, which is a quick way to reproduce a crash or measure a slow turn.
+The kit has no engine, so you cannot play whole games on your own machine. To play one on demand, ask the server for a [practice game](#practice-games). If Deno is installed you can also run your function on a state you build from the archive, which is a quick way to reproduce a crash or measure a slow turn.
 
 ## The rules
 
