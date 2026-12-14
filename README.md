@@ -2,7 +2,7 @@
 
 Four clans of gnomes share a map, and each tries to haul the most underpants home to its burrow. Nobody plays by hand: your team's AI agent writes your clan, uploads it and makes it better, round after round.
 
-The game is at <https://underpants.cocreate.run>. The About and Welcome pages there tell you more. The browser asks for a login, which the organizer gives out in the room.
+The game is at <https://underpants.cocreate.run>. The About and Welcome pages there tell you more. The browser asks you to sign in. Use your Knowit account.
 
 ## Start here
 
