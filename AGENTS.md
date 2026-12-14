@@ -49,7 +49,7 @@ If the team is already registered when a session starts, skip the introduction. 
 - **Their page:** `https://underpants.cocreate.run/teams/$TEAM` is the team's clan page. It shows where the clan stands on the ladder, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. Point them to it when you report.
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
 - **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early when the freeze is expected.
-- **One player for now:** this kit sets up one person and one agent for a team. The server has no way yet to connect teammates to it. If they ask, say so. Teammates can follow the clan on its page, and whoever has `team.env` can upload for the team.
+- **One player for now:** this kit sets up one person and one agent for a team. The server has no way yet to connect teammates to it. If they ask, say so. Teammates can follow the clan on its page. One who wants to run an agent of their own for the team needs the team's name and token, which are in `team.env`. Two agents that upload for one team replace each other's clan, so they have to agree on who uploads.
 - **What you do not know:** this file says nothing about the day itself, such as when the freeze comes. The organizer knows. Say so instead of guessing.
 
 ## Getting started
