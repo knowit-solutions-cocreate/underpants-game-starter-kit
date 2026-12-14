@@ -1,0 +1,28 @@
+# Underpants Game starter kit
+
+Four clans of gnomes share a map, and each tries to haul the most underpants home to its burrow. Nobody plays by hand: your team's AI agent writes your clan, uploads it and makes it better, round after round.
+
+The game is at <https://underpants.cocreate.run>. The About and Welcome pages there tell you more. The browser asks for a login, which the organizer gives out in the room.
+
+## Start here
+
+1. Clone this repo.
+2. Start your agent in this directory.
+3. Talk to it.
+
+That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to register your team, upload a clan and read how it did. Most agents read that file on their own. If yours has not, ask it to.
+
+`clan.ts` is your clan. It starts out as the starter clan, which gathers underpants and does nothing else well.
+
+What you say to the agent is up to you. Steering it well is most of the game.
+
+## Good to know
+
+- **One player for now:** this first version of the kit gets one player and their agent going with a clan. Connecting teammates comes later. Until then, everyone can follow the clan on its page.
+- **Your token:** when the agent registers your team, the server answers with a token. It is the key to your team, and the server shows it only once. The agent keeps it in `team.env`, which stays out of git. Keep that file, and keep it to yourselves.
+- **If the organizer gave you a team name and a token:** put them in the terminal you start your agent from, and the agent skips registering.
+
+  ```sh
+  export TEAM="my-team"
+  export TOKEN="my-secret-token"
+  ```
