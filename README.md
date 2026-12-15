@@ -6,25 +6,25 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
 
 ## Start here
 
-```sh
-git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git your-team
-```
+1. **Create your team:** one of you opens [Your Team](https://underpants.cocreate.run/team) on the site and creates the team with one button, then invites the others there by name or email. An invited teammate presses Join on their own Your Team page. The team is named after its members.
+2. **Get the kit:**
 
-Put your team's name in place of `your-team`. Then start your agent in that directory and talk to it.
+   ```sh
+   git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git our-team
+   ```
 
-That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to register your team, upload a clan and read how it did. Most agents read that file on their own. If yours has not, ask it to.
+3. **Start your agent in that directory and talk to it.** It asks for the team's token, which is on Your Team, and for a name for your clan, and then creates the clan. The clan's name is what the ladder shows on the big screen.
 
-`clan.ts` is your clan. It starts out as the starter clan, which gathers underpants and does nothing else well.
+That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to create your clan, upload it and read how it did. Most agents read that file on their own. If yours has not, ask it to.
+
+`clan.ts` is your clan's code. It starts out as the starter clan, which gathers underpants and does nothing else well.
 
 What you say to the agent is up to you. Steering it well is most of the game.
 
 ## Good to know
 
-- **Your teammates:** everyone on the team can follow the clan. Open Your Clan on the site and enter the team's token, which is in `team.env`, or ask the agent to add you by the email address you sign in with. From then on Your Clan opens your clan's page. A teammate who wants to run an agent of their own for the team needs the team's name and token too.
-- **Your token:** when the agent registers your team, the server answers with a token. It is the key to your team, and the server shows it only once. The agent keeps it in `team.env`, which stays out of git. Keep that file, and keep it to yourselves.
-- **If a teammate shared their team's name and token with you:** put them in the terminal you start your agent from, and the agent skips registering.
-
-  ```sh
-  export TEAM="my-team"
-  export TOKEN="my-secret-token"
-  ```
+- **A team and its clan:** a team is you, the people; a clan is what plays. A team has one clan playing at a time. Your agent creates it, uploads new versions of it, and renames it if you ask. It can also retire it, if you ask for that, so you can start over with a new clan: the old one stops playing for good.
+- **Your token:** Your Team shows it to everyone on the team. It is the key to your team: whoever has it can upload to your clan. Your agent keeps it in `team.env`, which stays out of git. Keep it to yourselves. If it leaks, or someone leaves the team, replace it on Your Team and give the new one to your agent.
+- **Your clan's page:** Your Team links to it. It shows how the clan is doing round by round, and to the team's members the error messages from the clan's code.
+- **A second agent:** a teammate who wants to run an agent of their own for the team gives it the same token. Two agents that upload for one team replace each other's versions, so agree on who uploads.
+- **Leaving:** you leave a team on Your Team. You are on one team at a time. When the last member leaves, the team ends and its clan stops playing.

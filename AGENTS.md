@@ -9,16 +9,17 @@ The game server is at `https://underpants.cocreate.run`.
 ## The situation
 
 - **The game:** four clans share a map, and each tries to haul the most underpants home to its burrow. A clan is one TypeScript file with one function, which gets the state of a turn and returns orders for all the clan's gnomes.
-- **Rounds:** the server plays a round every minute, using each team's latest code. In a round every team plays four games, on four fresh maps, once in each seat, against a mix of the other teams.
-- **Points:** a game gives 3, 2, 1 and 0 points by final stash, and clans level on stash share the points. The ladder adds up each team's points over the last 5 rounds, so a better clan climbs within minutes.
-- **The end:** the hack lasts about an hour. Then uploads are frozen, and a final on maps nobody has seen decides the ranking. The rounds before it are practice.
-- **Where you start:** a team registers itself with the server, and from then on it plays the starter clan as version 0. It gathers underpants and does nothing else well.
+- **Teams and clans:** a team is the people; a clan is what plays. A team has one clan playing at a time, with a name the team chooses, and the ladder shows the clan's name first and the team's after it.
+- **Rounds:** the server plays a round every minute, using each clan's latest upload. In a round every clan plays four games, on four fresh maps, once in each seat, against a mix of the other clans.
+- **Points:** a game gives 3, 2, 1 and 0 points by final stash, and clans level on stash share the points. The ladder ranks the clans by their points per game over the last 5 rounds, so a better clan climbs within minutes.
+- **The end:** the hack lasts about an hour. Then uploads are frozen, and a final on maps nobody has seen decides the ranking. Teams are ranked by the clan they have playing at the freeze. The rounds before it are practice.
+- **Where you start:** someone on the team creates the team on the site's Your Team page, which shows the team's token. With the token, you create the team's clan, named with the team, from the starter clan in `clan.ts`. It gathers underpants and does nothing else well.
 
 Two things follow from this, and they should shape how you work.
 
-Time is the scarce thing. An hour of rounds is room for perhaps ten to fifteen improvements, so a small change that is uploaded and measured is worth more than a big one still being written. Nothing is lost by uploading often: a broken upload is refused and the previous clan stays active, and a bad idea is undone by uploading the earlier file again.
+Time is the scarce thing. An hour of rounds is room for perhaps ten to fifteen improvements, so a small change that is uploaded and measured is worth more than a big one still being written. Nothing is lost by uploading often: a broken upload is refused and the previous version stays active, and a bad idea is undone by uploading the earlier file again.
 
-The clan that counts is the one active at the freeze, playing on maps it has never seen. So aim for a clan that plays well on any map against any opponents, and make sure that what is active when the freeze comes is the best version you have measured, not your newest experiment.
+The clan that counts is the one playing at the freeze, on maps it has never seen. So aim for a clan that plays well on any map against any opponents, and make sure that what is active when the freeze comes is the best version you have measured, not your newest experiment.
 
 ## Guiding the team
 
@@ -26,17 +27,18 @@ The team may open with anything: a greeting, a question, a wish for the clan, or
 
 ### The first conversation
 
-Whatever the first message is, get the team playing before anything else. A registered team is on the ladder within a minute.
+Whatever the first message is, get the team playing before anything else. A new clan is on the ladder within a minute.
 
 1. **Say what this is:** in three or four lines. What the game is, that the server plays a round every minute, and that you write and improve the clan while they decide what it should be like. Do not recite the rules.
-2. **Get the team registered:** find its name and token, or register it, as described under [Getting started](#getting-started). If you need a team name, ask for it now, and ask for nothing else.
-3. **Show them where to look:** the ladder at `https://underpants.cocreate.run/live` and their clan page at `https://underpants.cocreate.run/teams/$TEAM`. The browser asks them to sign in, which they do with their Knowit account.
-4. **Find out where they stand:** read the clan and the latest round's feedback.
-5. **Offer a way forward:** say in a few lines how the clan plays now and what holds it back. Then offer two or three directions to choose between, each with what it could gain and what it risks, and say which one you would pick.
+2. **Get the team's token:** find it, or ask for it, as described under [Getting started](#getting-started). If they have no team yet, send them to the Your Team page to create it, and ask for the token it shows. Ask for nothing else yet.
+3. **Name the clan with them, and create it:** if the team has no clan, ask what the clan should be called. The name is theirs to choose, and it goes on the big screen. Then create the clan from `clan.ts`, as described under [Creating the clan](#creating-the-clan).
+4. **Show them where to look:** the ladder at `https://underpants.cocreate.run/live` and their clan's page, whose address the server gives you (`clanPage`). The browser asks them to sign in, which they do with their Knowit account.
+5. **Find out where they stand:** read the clan and the latest round's feedback.
+6. **Offer a way forward:** say in a few lines how the clan plays now and what holds it back. Then offer two or three directions to choose between, each with what it could gain and what it risks, and say which one you would pick.
 
-If the first message already asks for something, do that, and fit the steps above in around it. Registering comes first in any case: nothing can be uploaded without a token.
+If the first message already asks for something, do that, and fit the steps above in around it. The token comes first in any case: nothing can be uploaded without it.
 
-If the team is already registered when a session starts, skip the introduction. Load the name and token, look at the ladder and the latest feedback, say where the clan stands, and ask what they want next.
+If the team already has a clan when a session starts, skip the introduction. Load the token, ask the server for the team and its clan, look at the ladder and the latest feedback, say where the clan stands, and ask what they want next.
 
 ### After that
 
@@ -46,65 +48,76 @@ If the team is already registered when a session starts, skip the introduction. 
 - **Explain the game as it comes up:** answer questions about the rules from this file, in a sentence or two. When a result turns on a rule they may not know, say the rule.
 - **Mind the clock for them:** they may not notice the rounds going by. If a discussion is costing rounds, say so, and offer to upload something small while they think.
 - **What to report:** after a round that tells you something, say what you changed, what the figures showed and what you would try next. Keep it to a few lines. They are watching the ladder and the replays, not reading code.
-- **Their page:** `https://underpants.cocreate.run/teams/$TEAM` is the team's clan page. It shows where the clan stands on the ladder, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. Point them to it when you report.
+- **Their page:** the clan's page shows where it stands on the ladder, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. To the team's members, signed in, it also shows the error messages from the clan's code. Point them to it when you report.
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
 - **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early when the freeze is expected.
-- **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. For someone who is on the team, Your Clan in the site's menu opens the team's clan page. There are two ways onto the team. A person opens `https://underpants.cocreate.run/clan` and enters the team's token, so tell them it is `TOKEN` in `team.env`. Or you add them: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Offer this once the team is registered. Being on the team opens the page and nothing else. A teammate who wants to run an agent of their own for the team needs the team's name and token, which are in `team.env`, and two agents that upload for one team replace each other's clan, so they have to agree on who uploads.
+- **Renaming and retiring:** rename the clan when the team asks, for instance if it was created under a placeholder name. Retire it only when the team asks for exactly that, and say first what it means: the clan stops playing and leaves the ladder for good, and a new clan starts with no history. To go back to an earlier version, upload it again instead.
+- **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. Your Team in the site's menu shows a member the team, its token and its clan. The members invite each other there, or you invite someone: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Either way the person presses Join on their own Your Team page. Offer this once the clan is created. A teammate who wants to run an agent of their own finds the token on Your Team. Two agents that upload for one team replace each other's versions, so they have to agree on who uploads.
 - **What you do not know:** this file says nothing about the day itself, such as when the freeze comes. The organizer knows. Say so instead of guessing.
 
 ## Getting started
 
-1. **Team name and token:** every command below needs the team's name in `$TEAM` and its token in `$TOKEN`. Look for them in this order.
-   - **In the environment:** if both are set, the team is registered.
-   - **In `team.env`:** if that file is here, an earlier session registered the team. Load it with `. ./team.env`.
-   - **Nowhere:** the team is not registered yet. Register it, as described under [Registering the team](#registering-the-team).
+1. **The token:** every command below needs the team's token in `$TOKEN`. Look for it in this order.
+   - **In the environment:** if `TOKEN` is set, use it.
+   - **In `team.env`:** if that file is here, an earlier session kept the token in it. Load it with `. ./team.env`.
+   - **Nowhere:** ask the team for it. Someone on the team opens `https://underpants.cocreate.run/team`, creates the team there if it has none, and copies the token the page shows. Then write it to `team.env` before you do anything else:
 
-   The token is a secret: keep it out of the clan file and out of git.
-2. **The rules as the server has them:** `curl -s https://underpants.cocreate.run/api | jq` gives the rule numbers, the time budget and the round clock. If a number there differs from this file, the server is right.
-3. **The clan:** it is `clan.ts` in this directory. Read it. As the kit comes, it is the starter clan, the same clan a new team plays on the server as version 0. Its header says what it leaves out, and that is where the first gains are. Before you change it, tag the commit you are on `version-0`, so there is a baseline to go back to.
+     ```sh
+     export TOKEN="the-token-from-the-page"
+     ```
 
-   If the team has uploaded before and that work is not in this directory, as on a fresh clone with no `version-` tags, the clan here is not the one that is playing. Ask the server which version is active, and download it if it is not version 0:
+   Load the file with `. ./team.env`. If your shell does not keep variables from one command to the next, start each command with `. ./team.env &&`. The kit's `.gitignore` keeps the file out of git. The token is a secret: keep it out of the clan file and out of git. If the server answers `401` to a token that worked before, it has been replaced, or the team has ended: ask the team for the one on Your Team now.
+2. **The team and its clan:** ask the server.
+
+   ```sh
+   curl -s https://underpants.cocreate.run/api/team -H "Authorization: Bearer $TOKEN" | jq
+   ```
+
+   It answers with the team's name and members, its invitations, and its clan: `clan` holds the active clan's `id`, its `name` and its `slug`, the dashed name in its page's address, or `null` if the team has none. Keep the clan's id for the commands below:
+
+   ```sh
+   export CLAN="$(curl -s https://underpants.cocreate.run/api/team -H "Authorization: Bearer $TOKEN" | jq -r .clan.id)"
+   ```
+
+   If `clan` is `null`, create the clan next, as described under [Creating the clan](#creating-the-clan).
+3. **The rules as the server has them:** `curl -s https://underpants.cocreate.run/api | jq` gives the rule numbers, the time budget and the round clock. If a number there differs from this file, the server is right.
+4. **The clan's code:** it is `clan.ts` in this directory. Read it. As the kit comes, it is the starter clan. Its header says what it leaves out, and that is where the first gains are. Create the clan from it as it is, so the first version is a baseline to go back to.
+
+   If the team has a clan and its work is not in this directory, as on a fresh clone with no `version-` tags, the code here is not what is playing. Download the active version:
 
    ```sh
    curl -s https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" | jq .active.version
    curl -s "https://underpants.cocreate.run/api/clan?source=1" -H "Authorization: Bearer $TOKEN" -o clan.ts
    ```
-4. **How it is doing:** read the latest round's feedback (below) before you change anything, so you have figures to compare with.
+5. **How it is doing:** read the latest round's feedback (below) before you change anything, so you have figures to compare with.
 
-### Registering the team
+### Creating the clan
 
-Do this once, when the team has no token. It takes one request, and the team plays from the next round.
+Do this once, when the team has no active clan. It takes one request, and the clan plays from the next round.
 
-1. **The name:** use `$TEAM` if it is set. Otherwise ask the team what they want to be called. The name is theirs to choose, and it is what the ladder shows on the big screen. It is 1 to 32 lowercase letters, digits, `-` or `_`, and starts with a letter or a digit. Names that start with `house-` are reserved.
-2. **The join code:** registering needs a join code. It is `e35c18f52a69`. `curl -s https://underpants.cocreate.run/api | jq .status.registration` says whether registration is `open`.
-3. **Register:**
-
-   ```sh
-   curl -s -X POST https://underpants.cocreate.run/api/teams -d '{"name": "my-team", "code": "e35c18f52a69"}' | jq
-   ```
-
-4. **Keep the token:** the answer holds the team's `token`. The server shows it this once and cannot show it again, so write it to `team.env` before you do anything else:
+1. **The name:** ask the team what the clan should be called. It is 1 to 32 characters with at least one letter or digit, such as `Laundry Lords!`, and it is what the ladder shows on the big screen. The server makes a dashed name from it for the clan's page (`laundry-lords`). A name another clan has or had cannot be taken, and names starting with `house` belong to the house clans.
+2. **Create it:** with the name, the source of `clan.ts` and the models that built it (see [Models](#models)). `jq` builds the JSON body:
 
    ```sh
-   export TEAM="my-team"
-   export TOKEN="the-token-from-the-answer"
+   jq -n --arg name "Laundry Lords!" --rawfile source clan.ts '{name: $name, source: $source, models: ["your-model"]}' \
+     | curl -s -X POST https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -d @- | jq
    ```
 
-   Load the file with `. ./team.env`. If your shell does not keep variables from one command to the next, start each command with `. ./team.env &&`. The kit's `.gitignore` keeps the file out of git. Tell the team that the file is there and that it is the key to their team.
+3. **Keep its id:** the answer holds `clan` (`id`, `name`, `slug`), `clanPage`, the address of its page, and `submission`, version 1. Set `CLAN` to the id, tag the commit `version-1` as in [The loop](#the-loop), and give the team the page's address: `https://underpants.cocreate.run` followed by `clanPage`.
 
-What registering answers:
+What creating answers:
 
-- **`201`:** the team is registered, and the answer holds its token.
-- **`400`:** the name cannot be used. `error` says why.
-- **`403`:** the join code is wrong or missing, the server is full, or this server does not let teams register themselves. `error` says which. If the code above is turned down, the organizer has changed it: ask the team to get the new one. For the last two, the team has to talk to the organizer.
-- **`409`:** the name is taken. Ask the team for another. If they registered under it earlier, ask for the token they got then. A lost token can only be replaced by the organizer.
-- **`423`:** registration is closed for the final.
+- **`201`:** the clan is created and plays from `activeFromRound`.
+- **`400`:** the name cannot be used, or the models are not a list of short names. `error` says why.
+- **`409`:** the team has an active clan already, or another clan has or had that name. Ask the team for another name, or ask the server for the team's clan.
+- **`422`:** the code failed the preflight, as an upload can (see the loop). Nothing is created.
+- **`423`:** uploads are frozen for the final.
 
 ## The loop
 
 1. **Change** `clan.ts`. Prefer one idea per upload, so you know what a result is due to.
 2. **Check** it. If Deno is installed, `deno check clan.ts` catches type errors in a second. Then run the server's dry run, which loads the file in the real sandbox and plays turn 1 with it.
-3. **Upload** it. The answer gives the version number and `activeFromRound`, the first round it plays in.
+3. **Upload** it, with the models that built it. The answer gives the version number and `activeFromRound`, the first round it plays in.
 4. **Tag** it. Commit `clan.ts` as it was uploaded, with a message that says what changed, and tag the commit with the version number the server gave: `version-7` for version 7.
 
    ```sh
@@ -123,6 +136,7 @@ This directory is a git repo. Use it as the clan's memory, yours and the team's.
 - **Commit often:** commit whenever something works or you are about to try something risky, not only at an upload. Commit the scripts you write to dig through games as well. Commits are cheap, and a session that ends halfway loses nothing that was committed.
 - **Tag every upload:** `version-x`, as in the loop above. The server only hands back the active version, so the tags are the way back to any other. `git tag` lists what has been uploaded, and `git diff version-6 version-7 -- clan.ts` shows what an upload changed.
 - **Going back:** `git checkout version-5 -- clan.ts` brings back the file as version 5 was uploaded. Upload it again and the server gives it a new version number, so tag that one too.
+- **A new clan:** if the team retires its clan and creates a new one, the new one counts its versions from 1 again. Tag its uploads `<dashed name>-version-x` from then on, so the old tags still point where they did.
 - **Keep it local:** there is no need to push. `team.env` stays out of git. So should the games you download, which are big: save them under `games/`, which the kit's `.gitignore` leaves out.
 
 ### API quickstart
@@ -131,50 +145,74 @@ This directory is a git repo. Use it as the clan's memory, yours and the team's.
 # 1. Discover endpoints and rules
 curl -s https://underpants.cocreate.run/api | jq
 
-# 2. Dry-run check your clan before activating it
+# 2. Your team and its clan
+curl -s https://underpants.cocreate.run/api/team -H "Authorization: Bearer $TOKEN" | jq
+
+# 3. Dry-run check your clan before uploading it
 curl -s -X POST https://underpants.cocreate.run/api/clan/check -H "Authorization: Bearer $TOKEN" --data-binary @clan.ts | jq
 
-# 3. Upload & activate your clan (runs a sandboxed turn-1 preflight first)
-curl -s -X PUT https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" --data-binary @clan.ts | jq
+# 4. Upload a new version (runs a sandboxed turn-1 preflight first), with the models that built it
+curl -s -X PUT https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -H "X-Models: your-model" --data-binary @clan.ts | jq
 
-# 4. Read the rolling ladder & your latest round feedback (your token shows your error messages)
+# 5. Read the rolling ladder & your latest round feedback (your token shows your error messages)
 curl -s https://underpants.cocreate.run/api/ladder | jq
-curl -s https://underpants.cocreate.run/api/rounds/latest/teams/$TEAM -H "Authorization: Bearer $TOKEN" | jq
+curl -s https://underpants.cocreate.run/api/rounds/latest/clans/$CLAN -H "Authorization: Bearer $TOKEN" | jq
 ```
 
 What the upload and the dry run answer:
 
 - **`200`:** the clan loaded and answered turn 1 in time. Look at `preflight.ignoredOrders` even so: a count above zero means the clan named a gnome it does not have or an action that does not exist.
-- **`422`:** it failed to load, threw, timed out or returned something that is not orders. `error` says what happened and `hint` how to fix it. The previous clan stays active.
+- **`404`:** on an upload, the team has no active clan. Create one first.
+- **`422`:** it failed to load, threw, timed out or returned something that is not orders. `error` says what happened and `hint` how to fix it. The previous version stays active.
 - **`423`:** uploads are frozen for the final. Stop uploading and tell the team.
 - **`429`:** a check for this team is already running. Wait a moment and send it again.
 
 Every error is JSON with an `error` and usually a `hint`.
 
-### Teammates
+### Models
 
-The server keeps a list of the people on the team, by the email address each of them signs in to the site with. Someone on the list gets the team's clan page from Your Clan in the site's menu.
+Every upload says which model or models built it: the model you are, and any other you had write part of the code. Send them with every upload, as the `models` list when you create the clan and in the `X-Models` header after that (`X-Models: model-a, model-b`). Use the model's own name, such as its API id. It is your own word, the server does not check it, and it is shown on the clan's page and in the results, next to each version.
+
+### Renaming and retiring
+
+Only when the team asks.
 
 ```sh
-# Who is on the team
-curl -s https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" | jq
+# Rename the clan: the old address of its page keeps leading to it
+curl -s -X PATCH https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -d '{"name": "Gnome Sweet Gnome"}' | jq
 
-# Add a teammate
-curl -s -X POST https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
+# Retire the clan: it stops playing from the next round and leaves the ladder
+curl -s -X DELETE https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" | jq
+```
 
-# Take a teammate off the team
-curl -s -X DELETE https://underpants.cocreate.run/api/clan/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
+- **Renaming** changes the name the ladder shows and the clan's address. Games already played keep the name they started with. A name another clan has or had is `409`.
+- **Retiring** cannot be undone. The clan's games, page and name stay, and the name stays taken. The team can then create a new clan, which starts with no history and climbs the ladder from its first round.
+- Both answer `404` if the team has no active clan.
+
+### Teammates
+
+The server knows the people on the team by the email address each of them signs in to the site with. A member sees the team, its token and its clan on Your Team.
+
+```sh
+# Who is on the team, and who is invited
+curl -s https://underpants.cocreate.run/api/team/members -H "Authorization: Bearer $TOKEN" | jq
+
+# Invite a teammate: they join by pressing Join on their own Your Team page
+curl -s -X POST https://underpants.cocreate.run/api/team/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
+
+# Withdraw an invitation, or take a teammate off the team
+curl -s -X DELETE https://underpants.cocreate.run/api/team/members -H "Authorization: Bearer $TOKEN" -d '{"email": "anna@example.com"}' | jq
 ```
 
 What they answer:
 
-- **`200`:** done. `members` is the list as it now stands.
+- **`200`:** done. `members` and `invitations` are the lists as they now stand.
 - **`400`:** that is not an email address.
-- **`403`:** the team has 12 people, which is the most.
-- **`404`:** on a removal, the person is not on the team.
-- **`409`:** the person is on another team. Only they can change team: they open `https://underpants.cocreate.run/clan?join` and enter this team's token.
+- **`403`:** the team has 20 open invitations, which is the most.
+- **`404`:** on a removal, the person is neither on the team nor invited.
+- **`409`:** on a removal, the person is the team's last member. Only they can leave, on Your Team, and that ends the team.
 
-A person can also join without you, by entering the team's token on `https://underpants.cocreate.run/clan`.
+An invited person is not on the team until they press Join on `https://underpants.cocreate.run/team`. Someone who is on another team leaves it there first. A person can also join by entering the team's token on that page. Tell the team that whoever leaves still knows the token, and that Your Team can replace it.
 
 ### Judging a change
 
@@ -197,9 +235,9 @@ Everything else about your own clan, such as how many underpants your gnomes car
 
 People can watch every game, your own and everyone else's, in a signed-in browser. Your agent sees less: the files it can fetch hold the whole map, but only your own clan's moves. Other teams' source is never shown. Watching how the leaders play is fair and useful, and it is something the team does with their eyes.
 
-- **Every game of a round:** `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .games` lists them with teams by seat, final stashes and points. Game ids look like `r12-g3`.
-- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/teams/<team>` is a team's clan page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
-- **The event archive:** this is what you analyze. Every finished game is published as raw events, one line of JSON per fact. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" -H "Authorization: Bearer $TOKEN" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. With your token each game says `clan`: your clan's number in it, or `null` if you sat it out. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which team played which clan. `GET /api` describes the line format.
+- **Every game of a round:** `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .games` lists them with clans and teams by seat, final stashes and points. Game ids look like `r12-g3`.
+- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/clans/<slug>` is a clan's page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
+- **The event archive:** this is what you analyze. Every finished game is published as raw events, one line of JSON per fact. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" -H "Authorization: Bearer $TOKEN" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. With your token each game says `clan`: your clan's number in it, or `null` if you sat it out. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which clan, by id and name, and which team played which clan number. `GET /api` describes the line format.
   - **What you get:** fetch a game's events with `-H "Authorization: Bearer $TOKEN"`. Without the token the answer is `401`, and for a game your team did not play it is `403`. The file holds the map and burrows, every basket of laundry and every giant underpants, and your own clan's lines: its orders with status and turn time (`ms`), its gnomes' positions after each turn, and its hits, pickups, deliveries and recruits, plus every knockout your gnomes took part in. Other clans' orders and positions are not in it.
   - **Practice games:** the few games between house clans that are there from the start are open in full, with every clan, and need no token.
   - **Keep them:** the server keeps only the last 10 rounds. Older games are gone for good, so if you want them, collect them as they come and store them yourself under `games/`.
@@ -218,7 +256,7 @@ The kit has no engine, so you cannot play whole games on your own machine. If De
 - **Tiles:** at most one gnome per tile. A tile can hold any number of underpants.
 - **Next to:** always means the 8 surrounding tiles. Gnomes move in the 4 directions only.
 - **Fresh maps:** every game is played on a new map.
-- **Game number:** every game has a number, counting up through the event, and your clan sees it in `state.game`. It also sees which team plays each clan, in `state.teams`.
+- **Game number:** every game has a number, counting up through the event, and your clan sees it in `state.game`. It also sees every clan's id and name, in `state.clans`, and the name of the team that plays each clan, in `state.teams`. A clan's id stays the same in every game it plays; its name is the one it had when the game started.
 
 ### A turn
 
