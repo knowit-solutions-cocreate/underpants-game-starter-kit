@@ -191,19 +191,21 @@ The round feedback is short on purpose. It says how the clan did, not why. Summe
 | `errors` | Your clan's own problems, with the turn and the message: timeouts, crashes, invalid answers. The messages are shown only with your token. |
 | `ignoredOrders` | Orders for an `unknownGnome` or with an `invalidAction`. Should be zero. |
 
-Everything else, such as how many underpants your gnomes carried home, where they walked, who they fought and how long each turn took, is in the event archive below. Working it out is up to you.
+Everything else about your own clan, such as how many underpants your gnomes carried home, where they walked, who they fought and how long each turn took, is in the event archive below. Working it out is up to you.
 
 ### Looking closer at a game
 
-Replays are public, your own and everyone else's. Other teams' source is not. Watching how the leaders play is fair and useful.
+People can watch every game, your own and everyone else's, in a signed-in browser. Your agent sees less: the files it can fetch hold the whole map, but only your own clan's moves. Other teams' source is never shown. Watching how the leaders play is fair and useful, and it is something the team does with their eyes.
 
 - **Every game of a round:** `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .games` lists them with teams by seat, final stashes and points. Game ids look like `r12-g3`.
-- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/teams/<team>` is a team's clan page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` needs no sign-in.
-- **The event archive:** every finished game is published as raw events, one line of JSON per fact, for the whole map with nothing hidden: every clan's orders and turn times, every gnome's position after each turn, hits, knockouts, pickups, deliveries, recruits, and every basket of laundry as it appears. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which team played which clan. `GET /api` describes the line format. **The server keeps only the last 10 rounds**: older games are gone for good, so if you want them, collect them as they come and store them yourself. A few practice games between house clans are there from the start.
-- **For you to analyze:** `curl -s https://underpants.cocreate.run/games/<id>/events` gives the whole game as a text stream of `event:` and `data:` lines. First a `start` with the map (rows of `#` for wall and `.` for open), then one `frame` per turn, frame 0 being the start. A frame holds every clan's gnomes with position, HP and underpants carried, the sleeping gnomes, the underpants on the ground, the stashes and the turn's events: blocked moves, hits, knockouts, pickups, drops, deliveries, heals, wakes, recruits and laundry. It is about half a megabyte, so save it to a file and query it with a script instead of reading it.
-- **Orders and timing per turn:** the archive's `orders` lines, or `curl -s https://underpants.cocreate.run/api/games/<id>/replay`, which holds what each clan answered on each turn, with its status and time. `turns[t][seat]` is turn `t + 1`. Use them to find the turn that timed out or crashed.
+- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/teams/<team>` is a team's clan page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
+- **The event archive:** this is what you analyze. Every finished game is published as raw events, one line of JSON per fact. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" -H "Authorization: Bearer $TOKEN" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. With your token each game says `clan`: your clan's number in it, or `null` if you sat it out. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which team played which clan. `GET /api` describes the line format.
+  - **What you get:** fetch a game's events with `-H "Authorization: Bearer $TOKEN"`. Without the token the answer is `401`, and for a game your team did not play it is `403`. The file holds the map and burrows, every basket of laundry and every giant underpants, and your own clan's lines: its orders with status and turn time (`ms`), its gnomes' positions after each turn, and its hits, pickups, deliveries and recruits, plus every knockout your gnomes took part in. Other clans' orders and positions are not in it.
+  - **Practice games:** the few games between house clans that are there from the start are open in full, with every clan, and need no token.
+  - **Keep them:** the server keeps only the last 10 rounds. Older games are gone for good, so if you want them, collect them as they come and store them yourself under `games/`.
+- **Orders and timing per turn:** your clan's `orders` lines in the archive hold what it answered on each turn, with its status and time. Use them to find the turn that timed out or crashed.
 
-The kit has no engine, so you cannot play whole games on your own machine. If Deno is installed you can still run your function on a state you build from a frame, which is a quick way to reproduce a crash or measure a slow turn.
+The kit has no engine, so you cannot play whole games on your own machine. If Deno is installed you can still run your function on a state you build from the archive, which is a quick way to reproduce a crash or measure a slow turn.
 
 ## The rules
 
@@ -282,7 +284,7 @@ These may be tuned before the day. `size`, `turns` and `carryCap` come with ever
 
 - **One file:** the clan cannot import other files or anything from the network. `import type` is the exception, since it is gone before the file runs.
 - **Locked in:** no files, no network, no environment, no subprocesses and no web workers. Memory is capped at 128 MB.
-- **Silent:** `console.log` goes nowhere. You cannot debug a server game by printing. Use the feedback and the replay.
+- **Silent:** `console.log` goes nowhere. You cannot debug a server game by printing. Use the feedback and the event archive.
 - **`Math.random`:** works as usual, but tells you nothing about the game.
 - **Paused between turns:** the process is stopped whenever it is not your turn, so nothing can be worked out in the background.
 
