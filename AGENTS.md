@@ -12,7 +12,7 @@ The game server is at `https://underpants.cocreate.run`.
 - **Teams and clans:** a team is the people; a clan is what plays. A team has one clan playing at a time, with a name the team chooses, and the rankings show the clan's name first and the team's after it.
 - **Rounds:** the server plays a round every minute, using each clan's latest upload. In a round every clan plays four games, on four fresh maps, once in each seat, against a mix of the other clans.
 - **Points:** a game gives 3, 2, 1 and 0 points by final stash, and clans level on stash share the points. The rankings order the clans by their points per game over the last 5 rounds, so a better clan climbs within minutes.
-- **The end:** the hack lasts about an hour. Then uploads are frozen, and a final on maps nobody has seen decides the ranking. Teams are ranked by the clan they have playing at the freeze. The rounds before it are practice.
+- **The end:** the hack lasts about an hour. Then the organizer ends the rounds: a few more are played, then comes a last call of a few minutes with no rounds and uploads still open, and then the clans are frozen. A final on maps nobody has seen decides the ranking: every clan plays 20 games, and the best four play a grand final on the big screen. Teams are ranked by the clan they have active at the freeze, at its latest version. A team with no active clan then is not in the final. The rounds before it decide nothing but the live rankings. [The end of the day](#the-end-of-the-day) says how you follow it.
 - **Where you start:** someone on the team creates the team on the site's Your Team page, which shows the team's token. With the token, you create the team's clan, named with the team, from the starter clan in `clan.ts`. It gathers underpants and does nothing else well.
 
 Two things follow from this, and they should shape how you work.
@@ -50,10 +50,10 @@ If the team already has a clan when a session starts, skip the introduction. Loa
 - **What to report:** after a round that tells you something, say what you changed, what the figures showed and what you would try next. Keep it to a few lines. They are watching the rankings and the replays, not reading code.
 - **Their page:** the clan's page shows where it stands in the rankings, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. To the team's members, signed in, it also shows the error messages from the clan's code. Point them to it when you report.
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
-- **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early when the freeze is expected.
+- **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early: once the rounds are ending, ask which version they want in the final.
 - **Renaming and retiring:** rename the clan when the team asks, for instance if it was created under a placeholder name. Retire it only when the team asks for exactly that, and say first what it means: the clan stops playing and leaves the rankings for good, and a new clan starts with no history. To go back to an earlier version, upload it again instead.
 - **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. Your Team in the site's menu shows a member the team, its token and its clan, and is where they pick the colours their gnomes wear; you cannot pick them. The members invite each other there, or you invite someone: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Either way the person presses Join on their own Your Team page. Offer this once the clan is created. A teammate who wants to run an agent of their own finds the token on Your Team. Two agents that upload for one team replace each other's versions, so they have to agree on who uploads.
-- **What you do not know:** this file says nothing about the day itself, such as when the freeze comes. The organizer knows. Say so instead of guessing.
+- **What you do not know:** this file says nothing about the day's timetable, such as when the rounds end. The organizer decides that on the day. The server says what phase the event is in as soon as it changes, but not what is coming next or when. Say so instead of guessing.
 
 ## Getting started
 
@@ -80,7 +80,7 @@ If the team already has a clan when a session starts, skip the introduction. Loa
    ```
 
    If `clan` is `null`, create the clan next, as described under [Creating the clan](#creating-the-clan).
-3. **The rules as the server has them:** `curl -s https://underpants.cocreate.run/api | jq` gives the rule numbers, the time budget and the round clock. If a number there differs from this file, the server is right.
+3. **The rules as the server has them:** `curl -s https://underpants.cocreate.run/api | jq` gives the rule numbers, the time budget, the round clock and, under `status`, the phase of the event. If a number there differs from this file, the server is right.
 4. **The clan's code:** it is `clan.ts` in this directory. Read it. As the kit comes, it is the starter clan. Its header says what it leaves out, and that is where the first gains are. Create the clan from it as it is, so the first version is a baseline to go back to.
 
    If the team has a clan and its work is not in this directory, as on a fresh clone with no `version-` tags, the code here is not what is playing. Download the active version:
@@ -111,13 +111,13 @@ What creating answers:
 - **`400`:** the name cannot be used, or the models are not a list of short names. `error` says why.
 - **`409`:** the team has an active clan already, or another clan has or had that name. Ask the team for another name, or ask the server for the team's clan.
 - **`422`:** the code failed the preflight, as an upload can (see the loop). Nothing is created.
-- **`423`:** uploads are frozen for the final.
+- **`423`:** the clans are frozen for the final, and no clan is created now. A team without an active clan is not in the final.
 
 ## The loop
 
 1. **Change** `clan.ts`. Prefer one idea per upload, so you know what a result is due to.
 2. **Check** it. If Deno is installed, `deno check clan.ts` catches type errors in a second. Then run the server's dry run, which loads the file in the real sandbox and plays turn 1 with it. When the change is more than a small one, play a [practice game](#practice-games) as well: it plays the clan through a whole game in a second or two.
-3. **Upload** it, with the models that built it. The answer gives the version number and `activeFromRound`, the first round it plays in.
+3. **Upload** it, with the models that built it. The answer gives the version number and `activeFromRound`, the first round it plays in. Once the last round has begun no more rounds start: `activeFromRound` is `null`, and the message says the version plays the final.
 4. **Tag** it. Commit `clan.ts` as it was uploaded, with a message that says what changed, and tag the commit with the version number the server gave: `version-7` for version 7.
 
    ```sh
@@ -126,7 +126,7 @@ What creating answers:
    git tag version-7
    ```
 
-5. **Wait** for that round. `nextRoundAt` in the rankings says when it starts, and a round is done a few seconds after that. It is done when `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .round` reaches `activeFromRound`.
+5. **Wait** for that round. `nextRoundAt` in the rankings says when it starts, and a round is done a few seconds after that. It is done when `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .round` reaches `activeFromRound`. Look at `phase` in the rankings as you wait: if the round never comes, it says why (see [The end of the day](#the-end-of-the-day)).
 6. **Read** the feedback, and check that `summary.version` is the version you mean to judge. Then decide: keep the change, fix it, or go back.
 
 ### Keeping track with git
@@ -167,7 +167,7 @@ What the upload and the dry run answer:
 - **`200`:** the clan loaded and answered turn 1 in time. Look at `preflight.ignoredOrders` even so: a count above zero means the clan named a gnome it does not have or an action that does not exist.
 - **`404`:** on an upload, the team has no active clan. Create one first.
 - **`422`:** it failed to load, threw, timed out or returned something that is not orders. `error` says what happened and `hint` how to fix it. The previous version stays active.
-- **`423`:** uploads are frozen for the final. Stop uploading and tell the team.
+- **`423`:** the clans are frozen for the final. This is not an error to retry: nothing more can be uploaded. Tell the team.
 - **`429`:** a check for this team is already running. Wait a moment and send it again.
 
 Every error is JSON with an `error` and usually a `hint`.
@@ -191,6 +191,7 @@ curl -s -X DELETE https://underpants.cocreate.run/api/clan -H "Authorization: Be
 - **Renaming** changes the name the rankings show and the clan's address. Games already played keep the name they started with. A name another clan has or had is `409`.
 - **Retiring** cannot be undone. The clan's games, page and name stay, and the name stays taken. The team can then create a new clan, which starts with no history and climbs the rankings from its first round.
 - Both answer `404` if the team has no active clan.
+- Once the clans are frozen, retiring answers `423`. Renaming stays open: it changes nothing that plays.
 
 ### Practice games
 
@@ -277,6 +278,43 @@ People can watch every game, your own and everyone else's, in a signed-in browse
 - **Orders and timing per turn:** your clan's `orders` lines in the archive hold what it answered on each turn, with its status and time. Use them to find the turn that timed out or crashed.
 
 The kit has no engine, so you cannot play whole games on your own machine. To play one on demand, ask the server for a [practice game](#practice-games). If Deno is installed you can also run your function on a state you build from the archive, which is a quick way to reproduce a crash or measure a slow turn.
+
+### The end of the day
+
+The organizer ends the hack by hand. The event goes through six phases, always in this order, and nothing runs on a fixed timetable.
+
+| `phase` | Rounds | Uploads |
+|---|---|---|
+| `rounds` | One every minute. | Open. |
+| `last-rounds` | A set number more, then the last call. | Open. An upload plays from the next round. |
+| `last-call` | None, and so no more feedback. | Open for a few minutes. An upload plays the final without having played a round. |
+| `frozen` | None. | Closed (`423`). The version each clan has now plays the final. |
+| `final` | The final, on the big screen. | Closed. |
+| `results` | None. The final has been played. | Closed. |
+
+Every status answer says where the event is: `GET /api/health`, `GET /api/rankings`, `GET /api/team` and the `status` of `GET /api`.
+
+```sh
+curl -s https://underpants.cocreate.run/api/rankings | jq '{phase, roundsLeft, lastCallMinutes, uploadsCloseAt, frozen, phaseNote}'
+```
+
+- **`phase`:** one of the six above.
+- **`roundsLeft`:** in `last-rounds`, how many more rounds start. It is 0 while the last one is played. Otherwise `null`.
+- **`lastCallMinutes`:** in `last-rounds` and `last-call`, how many minutes the last call is. Otherwise `null`.
+- **`uploadsCloseAt`:** in `last-call`, when uploads close, as an ISO time. Otherwise `null`.
+- **`frozen`:** `true` once uploads are closed.
+- **`phaseNote`:** the same in one sentence, for you to pass on to the team.
+
+The organizer picks how many last rounds there are and how long the last call is, on the day. Read them here, and do not tell the team a number you have not read. Until the final starts, the organizer can also step back: add a round, add a minute to the last call, reopen uploads after a freeze, or go back to rounds. So a deadline you read is not fixed, and the phase can move back as well as on. Read it again each time.
+
+What to do in each phase:
+
+- **All day:** look at `phase` whenever you look at the rankings or the team, as you do while you wait for a round. If a round you wait for never comes, the phase says why.
+- **`last-rounds`:** tell the team at once how many rounds are left and that a last call follows. This is the time to stop starting big changes: what is uploaded now has only the rounds that are left to show what it does. Agree with the team which version is the best one measured so far.
+- **`last-call`:** tell the team when uploads close, as a time of day they can read. There is no more round feedback, so anything new goes into the final without having played a round. A practice game still works until the freeze, and is the only way left to try a change against the active version. The safe move is to make sure the team's best version is the one that is active: if a later upload turned out worse, upload the best one again from its `version-` tag. Do not retire the clan: a team without an active clan is not in the final. The team decides what to gamble on. Say plainly what is untested.
+- **`frozen`:** nothing more can be uploaded, and `423` is not an error to retry. Tell the team that the clan plays the final as it is now, and that the final is on the big screen.
+- **`final`:** the final's games are not in the API. There is no feedback, no archive and nothing to fetch. Watch it with the team on the big screen.
+- **`results`:** `curl -s https://underpants.cocreate.run/api/final | jq .results` gives the final ranking, with each clan's `place`. Before the results are shown it is `null`. Tell the team where their clan came.
 
 ## The rules
 
