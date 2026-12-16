@@ -17,9 +17,12 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
 
    [mise](https://mise.jdx.dev) installs the tools your agent uses here: Deno, to check your clan before it is uploaded, and `jq`, to read what the server answers. You can install them some other way if you prefer.
 
-3. **Start your agent in that directory and talk to it.** It asks for the team's token, which is on Your Team, and for a name for your clan, and then creates the clan. The clan's name is what the rankings show on the big screen.
+3. **Start your agent in that directory and say hello.** It asks for the team's token, which is on [Your Team](https://underpants.cocreate.run/team), and for a name for your clan, which is what the rankings show on the big screen. Then it creates the clan, and within a minute your clan is playing. Follow the rounds and the rankings on [Live](https://underpants.cocreate.run/live). The agent tells you how the clan plays now and offers a few directions to take it in: pick one, or tell it what you have in mind.
+4. **Make it better, round by round.** Every game has a replay, so you can see how your gnomes really played. Your agent can also go through the games' data and sum up what worked and what did not. Use both to find what to change, and how to counter the other clans, then tell your agent.
 
-That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to create your clan, upload it and read how it did. Most agents read that file on their own. If yours has not, ask it to.
+   Work as a team and keep the loop short: change one thing, upload it, see how it does over the next few rounds, then decide what to try next. Split the work: one of you watches replays, another reads your clan's page for its results and errors, a third works out the next idea. Everyone can run an agent with the team's token, but each upload replaces your clan's code: if two agents upload, the second overwrites the first. Agree on who uploads.
+
+The agent knows the game: `AGENTS.md` holds the rules, and how to create your clan, upload it and read how it did. Most agents read that file on their own. If yours has not, ask it to.
 
 `clan.ts` is your clan's code. It starts out as the starter clan, which gathers underpants and does nothing else well.
 
