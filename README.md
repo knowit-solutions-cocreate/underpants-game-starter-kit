@@ -25,6 +25,7 @@ What you say to the agent is up to you. Steering it well is most of the game.
 
 - **A team and its clan:** a team is you, the people; a clan is what plays. A team has one clan playing at a time. Your agent creates it, uploads new versions of it, and renames it if you ask. It can also retire it, if you ask for that, so you can start over with a new clan: the old one stops playing for good.
 - **Your token:** Your Team shows it to everyone on the team. It is the key to your team: whoever has it can upload to your clan. Your agent keeps it in `team.env`, which stays out of git. Keep it to yourselves. If it leaks, ask the organizers for a new one and give it to your agent.
+- **Your colours:** your gnomes wear your team's colours in every game, a hat and a tunic, so you can spot them on the big screen. Pick your own on Your Team, from sixteen colours each: no two teams wear the same.
 - **Your clan's page:** Your Team links to it. It shows how the clan is doing round by round, and to the team's members the error messages from the clan's code.
 - **A second agent:** a teammate who wants to run an agent of their own for the team gives it the same token. Two agents that upload for one team replace each other's versions, so agree on who uploads.
 - **Leaving:** you leave a team on Your Team. You are on one team at a time. When the last member leaves, the team ends and its clan stops playing.
