@@ -212,7 +212,7 @@ What they answer:
 - **`404`:** on a removal, the person is neither on the team nor invited.
 - **`409`:** on a removal, the person is the team's last member. Only they can leave, on Your Team, and that ends the team.
 
-An invited person is not on the team until they press Join on `https://underpants.cocreate.run/team`. Someone who is on another team leaves it there first. A person can also join by entering the team's token on that page. Tell the team that whoever leaves still knows the token, and that the organizers can replace it.
+An invited person is not on the team until they press Join on `https://underpants.cocreate.run/team`. Someone who is on another team leaves it there first. A person can also join by entering the team's token on that page.
 
 ### Judging a change
 
