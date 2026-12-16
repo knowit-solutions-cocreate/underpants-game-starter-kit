@@ -13,7 +13,7 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
    git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git our-team
    ```
 
-3. **Start your agent in that directory and talk to it.** It asks for the team's token, which is on Your Team, and for a name for your clan, and then creates the clan. The clan's name is what the ladder shows on the big screen.
+3. **Start your agent in that directory and talk to it.** It asks for the team's token, which is on Your Team, and for a name for your clan, and then creates the clan. The clan's name is what the rankings show on the big screen.
 
 That is all. The agent knows the game: `AGENTS.md` holds the rules, and how to create your clan, upload it and read how it did. Most agents read that file on their own. If yours has not, ask it to.
 

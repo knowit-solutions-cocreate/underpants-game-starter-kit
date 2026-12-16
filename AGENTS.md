@@ -9,9 +9,9 @@ The game server is at `https://underpants.cocreate.run`.
 ## The situation
 
 - **The game:** four clans share a map, and each tries to haul the most underpants home to its burrow. A clan is one TypeScript file with one function, which gets the state of a turn and returns orders for all the clan's gnomes.
-- **Teams and clans:** a team is the people; a clan is what plays. A team has one clan playing at a time, with a name the team chooses, and the ladder shows the clan's name first and the team's after it.
+- **Teams and clans:** a team is the people; a clan is what plays. A team has one clan playing at a time, with a name the team chooses, and the rankings show the clan's name first and the team's after it.
 - **Rounds:** the server plays a round every minute, using each clan's latest upload. In a round every clan plays four games, on four fresh maps, once in each seat, against a mix of the other clans.
-- **Points:** a game gives 3, 2, 1 and 0 points by final stash, and clans level on stash share the points. The ladder ranks the clans by their points per game over the last 5 rounds, so a better clan climbs within minutes.
+- **Points:** a game gives 3, 2, 1 and 0 points by final stash, and clans level on stash share the points. The rankings order the clans by their points per game over the last 5 rounds, so a better clan climbs within minutes.
 - **The end:** the hack lasts about an hour. Then uploads are frozen, and a final on maps nobody has seen decides the ranking. Teams are ranked by the clan they have playing at the freeze. The rounds before it are practice.
 - **Where you start:** someone on the team creates the team on the site's Your Team page, which shows the team's token. With the token, you create the team's clan, named with the team, from the starter clan in `clan.ts`. It gathers underpants and does nothing else well.
 
@@ -27,18 +27,18 @@ The team may open with anything: a greeting, a question, a wish for the clan, or
 
 ### The first conversation
 
-Whatever the first message is, get the team playing before anything else. A new clan is on the ladder within a minute.
+Whatever the first message is, get the team playing before anything else. A new clan is in the rankings within a minute.
 
 1. **Say what this is:** in three or four lines. What the game is, that the server plays a round every minute, and that you write and improve the clan while they decide what it should be like. Do not recite the rules.
 2. **Get the team's token:** find it, or ask for it, as described under [Getting started](#getting-started). If they have no team yet, send them to the Your Team page to create it, and ask for the token it shows. Ask for nothing else yet.
 3. **Name the clan with them, and create it:** if the team has no clan, ask what the clan should be called. The name is theirs to choose, and it goes on the big screen. Then create the clan from `clan.ts`, as described under [Creating the clan](#creating-the-clan).
-4. **Show them where to look:** the ladder at `https://underpants.cocreate.run/live` and their clan's page, whose address the server gives you (`clanPage`). The browser asks them to sign in, which they do with their Knowit account.
+4. **Show them where to look:** the rankings at `https://underpants.cocreate.run/live` and their clan's page, whose address the server gives you (`clanPage`). The browser asks them to sign in, which they do with their Knowit account.
 5. **Find out where they stand:** read the clan and the latest round's feedback.
 6. **Offer a way forward:** say in a few lines how the clan plays now and what holds it back. Then offer two or three directions to choose between, each with what it could gain and what it risks, and say which one you would pick.
 
 If the first message already asks for something, do that, and fit the steps above in around it. The token comes first in any case: nothing can be uploaded without it.
 
-If the team already has a clan when a session starts, skip the introduction. Load the token, ask the server for the team and its clan, look at the ladder and the latest feedback, say where the clan stands, and ask what they want next.
+If the team already has a clan when a session starts, skip the introduction. Load the token, ask the server for the team and its clan, look at the rankings and the latest feedback, say where the clan stands, and ask what they want next.
 
 ### After that
 
@@ -47,11 +47,11 @@ If the team already has a clan when a session starts, skip the introduction. Loa
 - **Show what is possible:** when it would help them, mention something they can ask for: watching a replay together, studying how the leading clan plays, going back to an earlier version, trying a bold idea against a safe one, or letting you run on your own for a while. One suggestion at the right moment is worth more than a list at the start.
 - **Explain the game as it comes up:** answer questions about the rules from this file, in a sentence or two. When a result turns on a rule they may not know, say the rule.
 - **Mind the clock for them:** they may not notice the rounds going by. If a discussion is costing rounds, say so, and offer to upload something small while they think.
-- **What to report:** after a round that tells you something, say what you changed, what the figures showed and what you would try next. Keep it to a few lines. They are watching the ladder and the replays, not reading code.
-- **Their page:** the clan's page shows where it stands on the ladder, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. To the team's members, signed in, it also shows the error messages from the clan's code. Point them to it when you report.
+- **What to report:** after a round that tells you something, say what you changed, what the figures showed and what you would try next. Keep it to a few lines. They are watching the rankings and the replays, not reading code.
+- **Their page:** the clan's page shows where it stands in the rankings, its points and stash in every round, the four games of a round with every clan's final stash and the turns your clan lost, and how each uploaded version has scored. To the team's members, signed in, it also shows the error messages from the clan's code. Point them to it when you report.
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
 - **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early when the freeze is expected.
-- **Renaming and retiring:** rename the clan when the team asks, for instance if it was created under a placeholder name. Retire it only when the team asks for exactly that, and say first what it means: the clan stops playing and leaves the ladder for good, and a new clan starts with no history. To go back to an earlier version, upload it again instead.
+- **Renaming and retiring:** rename the clan when the team asks, for instance if it was created under a placeholder name. Retire it only when the team asks for exactly that, and say first what it means: the clan stops playing and leaves the rankings for good, and a new clan starts with no history. To go back to an earlier version, upload it again instead.
 - **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. Your Team in the site's menu shows a member the team, its token and its clan. The members invite each other there, or you invite someone: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Either way the person presses Join on their own Your Team page. Offer this once the clan is created. A teammate who wants to run an agent of their own finds the token on Your Team. Two agents that upload for one team replace each other's versions, so they have to agree on who uploads.
 - **What you do not know:** this file says nothing about the day itself, such as when the freeze comes. The organizer knows. Say so instead of guessing.
 
@@ -95,7 +95,7 @@ If the team already has a clan when a session starts, skip the introduction. Loa
 
 Do this once, when the team has no active clan. It takes one request, and the clan plays from the next round.
 
-1. **The name:** ask the team what the clan should be called. It is 1 to 32 characters with at least one letter or digit, such as `Laundry Lords!`, and it is what the ladder shows on the big screen. The server makes a dashed name from it for the clan's page (`laundry-lords`). A name another clan has or had cannot be taken, and names starting with `house` belong to the house clans.
+1. **The name:** ask the team what the clan should be called. It is 1 to 32 characters with at least one letter or digit, such as `Laundry Lords!`, and it is what the rankings show on the big screen. The server makes a dashed name from it for the clan's page (`laundry-lords`). A name another clan has or had cannot be taken, and names starting with `house` belong to the house clans.
 2. **Create it:** with the name, the source of `clan.ts` and the models that built it (see [Models](#models)). `jq` builds the JSON body:
 
    ```sh
@@ -126,7 +126,7 @@ What creating answers:
    git tag version-7
    ```
 
-5. **Wait** for that round. `nextRoundAt` in the ladder says when it starts, and a round is done a few seconds after that. It is done when `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .round` reaches `activeFromRound`.
+5. **Wait** for that round. `nextRoundAt` in the rankings says when it starts, and a round is done a few seconds after that. It is done when `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .round` reaches `activeFromRound`.
 6. **Read** the feedback, and check that `summary.version` is the version you mean to judge. Then decide: keep the change, fix it, or go back.
 
 ### Keeping track with git
@@ -154,8 +154,8 @@ curl -s -X POST https://underpants.cocreate.run/api/clan/check -H "Authorization
 # 4. Upload a new version (runs a sandboxed turn-1 preflight first), with the models that built it
 curl -s -X PUT https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -H "X-Models: your-model" --data-binary @clan.ts | jq
 
-# 5. Read the rolling ladder & your latest round feedback (your token shows your error messages)
-curl -s https://underpants.cocreate.run/api/ladder | jq
+# 5. Read the rolling rankings & your latest round feedback (your token shows your error messages)
+curl -s https://underpants.cocreate.run/api/rankings | jq
 curl -s https://underpants.cocreate.run/api/rounds/latest/clans/$CLAN -H "Authorization: Bearer $TOKEN" | jq
 ```
 
@@ -181,12 +181,12 @@ Only when the team asks.
 # Rename the clan: the old address of its page keeps leading to it
 curl -s -X PATCH https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" -d '{"name": "Gnome Sweet Gnome"}' | jq
 
-# Retire the clan: it stops playing from the next round and leaves the ladder
+# Retire the clan: it stops playing from the next round and leaves the rankings
 curl -s -X DELETE https://underpants.cocreate.run/api/clan -H "Authorization: Bearer $TOKEN" | jq
 ```
 
-- **Renaming** changes the name the ladder shows and the clan's address. Games already played keep the name they started with. A name another clan has or had is `409`.
-- **Retiring** cannot be undone. The clan's games, page and name stay, and the name stays taken. The team can then create a new clan, which starts with no history and climbs the ladder from its first round.
+- **Renaming** changes the name the rankings show and the clan's address. Games already played keep the name they started with. A name another clan has or had is `409`.
+- **Retiring** cannot be undone. The clan's games, page and name stay, and the name stays taken. The team can then create a new clan, which starts with no history and climbs the rankings from its first round.
 - Both answer `404` if the team has no active clan.
 
 ### Teammates
@@ -218,7 +218,7 @@ An invited person is not on the team until they press Join on `https://underpant
 
 The dry run plays turn 1 only. A mistake on a later turn shows up in the round instead, so after every upload look first at `turns` (anything but `ok` is a turn your gnomes stood still), `errors` and `ignoredOrders`.
 
-Points are what the ladder counts, but four games are a small sample, and the other teams are changing their clans while you change yours. One round can mislead. Look at the figures behind the points, and give a change two or three rounds before you call it a failure, unless the feedback shows something plainly broken.
+Points are what the rankings count, but four games are a small sample, and the other teams are changing their clans while you change yours. One round can mislead. Look at the figures behind the points, and give a change two or three rounds before you call it a failure, unless the feedback shows something plainly broken.
 
 The round feedback is short on purpose. It says how the clan did, not why. Summed over the four games in `summary` and per game in `games[].feedback`:
 
@@ -236,7 +236,7 @@ Everything else about your own clan, such as how many underpants your gnomes car
 People can watch every game, your own and everyone else's, in a signed-in browser. Your agent sees less: the files it can fetch hold the whole map, but only your own clan's moves. Other teams' source is never shown. Watching how the leaders play is fair and useful, and it is something the team does with their eyes.
 
 - **Every game of a round:** `curl -s https://underpants.cocreate.run/api/rounds/latest | jq .games` lists them with clans and teams by seat, final stashes and points. Game ids look like `r12-g3`.
-- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the ladder, and `https://underpants.cocreate.run/clans/<slug>` is a clan's page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
+- **For the team to watch:** `https://underpants.cocreate.run/games/<id>/` plays a game back in the browser, with every clan on the map. Add `?view=1` to `?view=4` to see what the clan in seat 0 to 3 could see, and `&turn=120` to start at a turn. The feedback's `viewerUrl` already points at your own view. `https://underpants.cocreate.run/live` shows the rankings, and `https://underpants.cocreate.run/clans/<slug>` is a clan's page, which links to its games. The browser asks people to sign in on these pages, which they do with their Knowit account. `curl` cannot open these pages: it gets a redirect to the sign-in.
 - **The event archive:** this is what you analyze. Every finished game is published as raw events, one line of JSON per fact. `curl -s "https://underpants.cocreate.run/api/archive?limit=50" -H "Authorization: Bearer $TOKEN" | jq` lists games oldest first, one page at a time; pass the answer's `next` back as `after=` for the next page. With your token each game says `clan`: your clan's number in it, or `null` if you sat it out. Each game has `events` (`/api/archive/games/<id>.ndjson`) and a `roster` saying which clan, by id and name, and which team played which clan number. `GET /api` describes the line format.
   - **What you get:** fetch a game's events with `-H "Authorization: Bearer $TOKEN"`. Without the token the answer is `401`, and for a game your team did not play it is `403`. The file holds the map and burrows, every basket of laundry and every giant underpants, and your own clan's lines: its orders with status and turn time (`ms`), its gnomes' positions after each turn, and its hits, pickups, deliveries and recruits, plus every knockout your gnomes took part in. Other clans' orders and positions are not in it.
   - **Practice games:** the few games between house clans that are there from the start are open in full, with every clan, and need no token.
