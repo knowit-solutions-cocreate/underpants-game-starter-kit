@@ -11,7 +11,11 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
 
    ```sh
    git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git our-team
+   cd our-team
+   mise install
    ```
+
+   [mise](https://mise.jdx.dev) installs the tools your agent uses here: Deno, to check your clan before it is uploaded, and `jq`, to read what the server answers. You can install them some other way if you prefer.
 
 3. **Start your agent in that directory and talk to it.** It asks for the team's token, which is on Your Team, and for a name for your clan, and then creates the clan. The clan's name is what the rankings show on the big screen.
 

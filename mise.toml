@@ -1,0 +1,5 @@
+# The tools your agent uses. Run `mise install` here to get them.
+# Deno is the version the game server runs your clan on.
+[tools]
+deno = "2.9.8"
+jq = "1"
