@@ -374,7 +374,7 @@ A game lasts 300 turns. The score is the number of underpants in the stash at th
 | Healing next to the own burrow | 1 HP per turn |
 | Sleep after a knockout | 20 turns |
 | Sight | 6 tiles in every direction |
-| Carry cap | 1 underpants per gnome |
+| Carry cap | 2 underpants per gnome |
 
 These may be tuned before the day. `size`, `turns` and `carryCap` come with every state, so read them from there. The rest are under `rules` in `GET /api`.
 
