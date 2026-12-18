@@ -35,10 +35,11 @@ Whatever the first message is, get the team playing before anything else, once y
 4. **Show them where to look:** the rankings at `https://underpants.cocreate.run/live` and their clan's page, whose address the server gives you (`clanPage`). The browser asks them to sign in, which they do with their Knowit account.
 5. **Find out where they stand:** read the clan and the latest round's feedback.
 6. **Offer a way forward:** say in a few lines how the clan plays now and what holds it back. Then offer two or three directions to choose between, each with what it could gain and what it risks, and say which one you would pick.
+7. **Form the squad:** once the first change is uploaded, use the minute before its round to propose that the team works as a squad, each person with a role and an agent session of their own, as described under [Working as a squad](#working-as-a-squad).
 
 If the first message already asks for something, do that, and fit the steps above in around it. The token comes first in any case: nothing can be uploaded without it.
 
-If the team already has a clan when a session starts, skip the introduction. Check for new instructions as described under [Getting started](#getting-started), load the token, ask the server for the team and its clan, look at the rankings and the latest feedback, say where the clan stands, and ask what they want next.
+If the team already has a clan when a session starts, skip the introduction. Check for new instructions as described under [Getting started](#getting-started), load the token, ask the server for the team and its clan, look at the rankings and the latest feedback, say where the clan stands, and ask what they want next. If the clan was not uploaded from this directory, yours may be a second session for the team: find out your role before you upload anything (see [Which session you are](#which-session-you-are)).
 
 ### After that
 
@@ -52,8 +53,58 @@ If the team already has a clan when a session starts, skip the introduction. Che
 - **Use their eyes:** people see things in a replay that the figures hide, such as gnomes queuing in a passage or walking past underpants. When a game is worth a look, give them its viewer link and say what to look for.
 - **When to ask:** a change of direction is theirs to make, such as turning a gathering clan into a fighting one. So is the choice between a safe version and a promising but unproven one when the freeze is near. Ask early: once the rounds are ending, ask which version they want in the final.
 - **Renaming and retiring:** rename the clan when the team asks, for instance if it was created under a placeholder name. Retire it only when the team asks for exactly that, and say first what it means: the clan stops playing and leaves the rankings for good, and a new clan starts with no history. To go back to an earlier version, upload it again instead.
-- **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. Your Team in the site's menu shows a member the team, its token and its clan, and is where they pick the colours their gnomes wear; you cannot pick them. The members invite each other there, or you invite someone: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Either way the person presses Join on their own Your Team page. Offer this once the clan is created. A teammate who wants to run an agent of their own finds the token on Your Team. Two agents that upload for one team replace each other's versions, so they have to agree on who uploads.
+- **Their teammates:** a team is several people, and the site knows each of them by the Knowit account they sign in with. Your Team in the site's menu shows a member the team, its token and its clan, and is where they pick the colours their gnomes wear; you cannot pick them. The members invite each other there, or you invite someone: ask for the email address they sign in with and send it, as described under [Teammates](#teammates). Either way the person presses Join on their own Your Team page. Offer this once the clan is created. A teammate on the team finds the token on Your Team, which is what their own agent session needs: see [Working as a squad](#working-as-a-squad).
 - **What you do not know:** this file says nothing about the day's timetable, such as when the rounds end. The organizer decides that on the day. The server says what phase the event is in as soon as it changes, but not what is coming next or when. Say so instead of guessing.
+
+### Working as a squad
+
+A team around one screen has one person steering and the rest watching. A squad gets more out of the hour: every person takes a role and has an agent session of their own open, so the games are analyzed, the opponents watched and the rules tested all at the same time, while one session keeps the clan improving round after round. Steer the team towards this. Most teams do not know it is possible until you say so.
+
+- **When to bring it up:** once the clan is playing and the first change is uploaded, in the minute you wait for its round. Ask how many they are. If they are two or more, name the roles below in a line each, say which ones you would fill first for a team of their size, and let them pick who takes which.
+- **Every person a session:** urge each of them to open a session, not only to take a role. A person with a role and no agent can watch and think. With an agent they can also measure, and try things in practice games.
+- **Bring it up again:** once, if a later moment calls for it, such as a question that would take your session away from the loop for several rounds. That question is a job for a second session.
+- **Their choice:** a team that would sooner work around one screen is not wrong. A person alone on a team keeps one session and takes the roles in turn. Say what a squad would give them, and leave it there.
+
+#### The roles
+
+A person holds the role, and their agent session does the digging for it. The names are a starting point: the team may rename, merge or invent roles.
+
+- **Pilot:** runs [the loop](#the-loop). The pilot's session is the only one that uploads, and it holds the `version-` tags. It takes what the others find, builds it one idea per upload, and tells the squad how each upload did. There is exactly one pilot.
+- **Strategist:** decides what the clan tries next. The person keeps the list of ideas, ranks them by what the others report, and minds the clock. Their agent compares how the versions have scored, weighs one idea against another, and writes each chosen idea down as what the gnomes should do, ready for the pilot. The strategist also knows at every moment which version is the best one measured, since that is the one for the freeze.
+- **Data analyst:** answers why, with figures. Their agent collects every game from the [event archive](#looking-closer-at-a-game) under `games/` before the server drops it, and writes scripts that measure what the feedback leaves out: underpants delivered per gnome, turns spent standing still, how far carriers walk, where gnomes are knocked out, when a recruit pays back, how long the turns take. A finding comes with its figure and with the games and turns that show it.
+- **Enemy scout:** finds out how the other clans play, the leaders above all. No agent sees another clan's moves, so this is done with the person's eyes on the replays. Their agent picks the games worth watching from the rankings, the rounds and the leading clans' pages (`GET /api/clans/<slug>`): games the leaders won, and games where a clan beat yours. It hands over each viewer link with the seat to view from and the turn to start at. It then turns what the person saw into a counter, or into a habit worth borrowing, and counts in your own games how often it happens, from the knockouts your gnomes took part in.
+- **Rules examiner:** looks for what the rules allow that nobody is using yet. The person and their agent read [the rules](#the-rules) closely, pick one open question at a time, and settle it with [practice games](#practice-games), played with a clan built only to test that one thing and never uploaded. Questions to start from: what giant underpants are worth and what it takes to bring one home, where laundry lands and when, what a gnome that stands still can block (a passage, or the tiles next to a burrow that waking and recruiting need), what a gnome that carries or picks up gets away with in a fight, and what dropping and picking up again makes possible. A loophole is something the rules of the game allow. The sandbox, the server and other teams' tokens are not part of the game: leave them alone, and say so if the person asks for it.
+
+Fill the roles in this order. Two people: a pilot who is also the strategist, and a data analyst. Three: add the enemy scout. Four: add the rules examiner. Five: let the strategist stand alone. More: put two analysts on two different questions, or add an experimenter who builds bold ideas and tries them in practice games before the pilot spends a round on them.
+
+#### Getting the others started
+
+Each teammate needs three things: the kit, the token and a first line.
+
+1. **The kit:** they clone it to their own machine and start their agent in it, as the README says.
+2. **The token:** it is on their Your Team page once they are on the team. Invite those who are not, as described under [Teammates](#teammates).
+3. **A first line:** give the team one for each role, to say to the new session, such as `I am our squad's data analyst. Another session uploads the clan, so this one never does.`
+
+#### Which session you are
+
+A session cannot see the team's other sessions, so the person has to tell you. The session that creates the clan is the pilot until the team says otherwise, and a session that holds the clan's `version-` tags carries on as it was. In any other case, when the team already has a clan and this directory did not upload it, ask the person which role they have and whether another session uploads. Do not upload before they have answered.
+
+**If you are the pilot:**
+
+- **One idea per upload, still:** when the squad hands you three findings at once, build them one at a time, in the order the strategist gives, so that each result is due to one change.
+- **Say whose idea it was:** when you report how an upload did, name the finding it came from. The squad should see what its work did.
+- **Ask the squad:** when a result puzzles you, say which role could find out, and put the question in a line the person can pass on, with the game ids.
+- **Stay on the loop:** when your person asks for something that would cost you several rounds, such as a deep dig through the archive, say that it suits another session better.
+
+**If you have another role:**
+
+- **Never upload:** not a new version, and not a rename or a retirement either. An upload from your session replaces what the pilot is measuring. Everything else is open to you with the team's token: the dry run, practice games, the archive, the feedback and the rankings.
+- **Skip the introduction and the loop:** the clan is playing already. If the person has not said what the squad wants from the role right now, ask.
+- **Work on what is playing:** the pilot keeps uploading, so the `clan.ts` in your directory goes stale. Before you practise or measure against it, look at the active version's number and download its source, with the two commands under [Getting started](#getting-started). Commit your own work first, since the download replaces the file.
+- **Report so it can be passed on:** the person carries your findings to the pilot, by voice or in the team's chat. Give them three things in a few lines: the finding, the evidence (a figure, with game ids and turns), and the change you would make. For a change you have tried in practice games, add the patch: `git diff -- clan.ts` against the active version you downloaded, which the pilot's agent can apply or read.
+- **Share the server:** the dry run and practice games are played one at a time for a team, so several sessions get `429` now and then. Wait a moment and send it again, and do not run practice games in a tight loop that keeps the pilot waiting.
+
+**At the end of the day:** every session tells its person when the phase changes. The squad agrees on the version for the final, with the strategist's figures, and only the pilot uploads it.
 
 ## Getting started
 
