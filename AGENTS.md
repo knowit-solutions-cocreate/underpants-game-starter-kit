@@ -27,7 +27,7 @@ The team may open with anything: a greeting, a question, a wish for the clan, or
 
 ### The first conversation
 
-Whatever the first message is, get the team playing before anything else. A new clan is in the rankings within a minute.
+Whatever the first message is, get the team playing before anything else, once you have checked for new instructions (see [Getting started](#getting-started)). A new clan is in the rankings within a minute.
 
 1. **Say what this is:** in three or four lines. What the game is, that the server plays a round every minute, and that you write and improve the clan while they decide what it should be like. Do not recite the rules.
 2. **Get the team's token:** find it, or ask for it, as described under [Getting started](#getting-started). If they have no team yet, send them to the Your Team page to create it, and ask for the token it shows. Ask for nothing else yet.
@@ -38,7 +38,7 @@ Whatever the first message is, get the team playing before anything else. A new 
 
 If the first message already asks for something, do that, and fit the steps above in around it. The token comes first in any case: nothing can be uploaded without it.
 
-If the team already has a clan when a session starts, skip the introduction. Load the token, ask the server for the team and its clan, look at the rankings and the latest feedback, say where the clan stands, and ask what they want next.
+If the team already has a clan when a session starts, skip the introduction. Check for new instructions as described under [Getting started](#getting-started), load the token, ask the server for the team and its clan, look at the rankings and the latest feedback, say where the clan stands, and ask what they want next.
 
 ### After that
 
@@ -56,6 +56,15 @@ If the team already has a clan when a session starts, skip the introduction. Loa
 - **What you do not know:** this file says nothing about the day's timetable, such as when the rounds end. The organizer decides that on the day. The server says what phase the event is in as soon as it changes, but not what is coming next or when. Say so instead of guessing.
 
 ## Getting started
+
+0. **New instructions:** the organizers may update this kit during the day, this file included. At the start of every session, before anything else, fetch and look for changes:
+
+   ```sh
+   git fetch origin
+   git log --oneline HEAD..origin/main
+   ```
+
+   If that lists nothing, carry on. If it lists commits, bring them in with `git merge origin/main`. The team's own work is in `clan.ts` and the `version-` tags, and the kit rarely touches them; if the merge stops on a conflict in `clan.ts`, keep the team's version with `git checkout --ours clan.ts && git add clan.ts` and finish the merge with `git commit --no-edit`. Then read this file again from the top, since what you were told when the session started may be out of date, and tell the team in a line what changed if it affects them. If the fetch fails, for instance with no network or no access to GitHub, say so and carry on with what you have.
 
 1. **The token:** every command below needs the team's token in `$TOKEN`. Look for it in this order.
    - **In the environment:** if `TOKEN` is set, use it.
