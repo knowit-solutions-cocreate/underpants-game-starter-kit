@@ -10,7 +10,7 @@ The game is at <https://underpants.cocreate.run>. The About and Welcome pages th
 2. **Get the kit:**
 
    ```sh
-   git clone git@github.com:knowit-solutions-cocreate/underpants-game-starter-kit.git our-team
+   git clone https://github.com/knowit-solutions-cocreate/underpants-game-starter-kit.git our-team
    cd our-team
    mise install
    ```
